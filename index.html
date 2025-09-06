@@ -1,0 +1,164 @@
+<script type="text/javascript">
+        var gk_isXlsx = false;
+        var gk_xlsxFileLookup = {};
+        var gk_fileData = {};
+        function filledCell(cell) {
+          return cell !== '' && cell != null;
+        }
+        function loadFileData(filename) {
+        if (gk_isXlsx && gk_xlsxFileLookup[filename]) {
+            try {
+                var workbook = XLSX.read(gk_fileData[filename], { type: 'base64' });
+                var firstSheetName = workbook.SheetNames[0];
+                var worksheet = workbook.Sheets[firstSheetName];
+
+                // Convert sheet to JSON to filter blank rows
+                var jsonData = XLSX.utils.sheet_to_json(worksheet, { header: 1, blankrows: false, defval: '' });
+                // Filter out blank rows (rows where all cells are empty, null, or undefined)
+                var filteredData = jsonData.filter(row => row.some(filledCell));
+
+                // Heuristic to find the header row by ignoring rows with fewer filled cells than the next row
+                var headerRowIndex = filteredData.findIndex((row, index) =>
+                  row.filter(filledCell).length >= filteredData[index + 1]?.filter(filledCell).length
+                );
+                // Fallback
+                if (headerRowIndex === -1 || headerRowIndex > 25) {
+                  headerRowIndex = 0;
+                }
+
+                // Convert filtered JSON back to CSV
+                var csv = XLSX.utils.aoa_to_sheet(filteredData.slice(headerRowIndex)); // Create a new sheet from filtered array of arrays
+                csv = XLSX.utils.sheet_to_csv(csv, { header: 1 });
+                return csv;
+            } catch (e) {
+                console.error(e);
+                return "";
+            }
+        }
+        return gk_fileData[filename] || "";
+        }
+        </script><!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peta Pikir Vandela Triago Mananta</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #f4f4f9;
+            margin: 0;
+            padding: 20px;
+        }
+        .mindmap-container {
+            text-align: center;
+            max-width: 1200px;
+        }
+        .main-topic {
+            background-color: #2c3e50;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+        }
+        .main-topic h1 {
+            margin: 0;
+            font-size: 2em;
+        }
+        .main-topic p {
+            margin: 5px 0 0;
+            font-size: 1.2em;
+            font-style: italic;
+        }
+        .nodes {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+        }
+        .node {
+            background-color: #3498db;
+            color: white;
+            padding: 15px;
+            border-radius: 8px;
+            width: 220px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            text-align: left;
+        }
+        .node h3 {
+            margin: 0 0 10px;
+            font-size: 1.2em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .node ul {
+            list-style-type: none;
+            padding: 0;
+            margin: 0;
+        }
+        .node li {
+            margin-bottom: 8px;
+            font-size: 0.95em;
+        }
+        .node li:before {
+            content: "• ";
+            color: #ecf0f1;
+        }
+    </style>
+</head>
+<body>
+    <div class="mindmap-container">
+        <div class="main-topic">
+            <h1>Vandela Triago Mananta</h1>
+            <p>My Future Journey (Digital Business Focus)</p>
+        </div>
+        <div class="nodes">
+            <div class="node">
+                <h3>🎓 Pendidikan Lanjutan</h3>
+                <ul>
+                    <li>Target S2 di luar negeri fokus Digital Business</li>
+                    <li>Sertifikasi digital marketing & data analytics</li>
+                    <li>Menguasai tools CRM, BI, marketing automation</li>
+                </ul>
+            </div>
+            <div class="node">
+                <h3>💼 Karir & Pengalaman</h3>
+                <ul>
+                    <li>Bekerja di perusahaan digital/startup</li>
+                    <li>Internship digital strategy & analytics</li>
+                    <li>Bangun portofolio proyek digital nyata</li>
+                </ul>
+            </div>
+            <div class="node">
+                <h3>🌟 Kontribusi & Impact</h3>
+                <ul>
+                    <li>Inovasi digital untuk efisiensi bisnis</li>
+                    <li>Aktif di komunitas digital & startup</li>
+                    <li>Solusi digital untuk masalah masyarakat</li>
+                </ul>
+            </div>
+            <div class="node">
+                <h3>🚀 Soft Skills & Development</h3>
+                <ul>
+                    <li>Leadership & komunikasi digital</li>
+                    <li>Workshop, webinar, hackathon</li>
+                    <li>Analisis data & problem solving</li>
+                </ul>
+            </div>
+            <div class="node">
+                <h3>🎯 Strategi Game Theory</h3>
+                <ul>
+                    <li>Keputusan payoff maksimal: skill + network</li>
+                    <li>Prioritas proyek relevan digital business</li>
+                    <li>Evaluasi & adaptasi strategi per semester</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
